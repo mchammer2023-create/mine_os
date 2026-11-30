@@ -1,0 +1,150 @@
+/* MineOS GTK3 Theme - Minecraft Pixel Style */
+
+@define-color bg_color #1a1a2e;
+@define-color fg_color #e0e0e0;
+@define-color base_color #0d0d1a;
+@define-color text_color #e0e0e0;
+@define-color selected_bg_color #4a4a8a;
+@define-color selected_fg_color #ffd700;
+@define-color tooltip_bg_color #2a2a4a;
+@define-color tooltip_fg_color #e0e0e0;
+@define-color border_color #4a4a6a;
+@define-color accent_color #ffd700;
+@define-color success_color #00aa00;
+@define-color warning_color #ffaa00;
+@define-color error_color #aa0000;
+
+* {
+    font-family: "Minecraft", "DejaVu Sans", sans-serif;
+    font-size: 11px;
+}
+
+window, .window {
+    background-color: @bg_color;
+    color: @fg_color;
+}
+
+headerbar {
+    background-color: @base_color;
+    border-bottom: 2px solid @border_color;
+    color: @fg_color;
+}
+
+headerbar button {
+    background-color: @base_color;
+    border: 1px solid @border_color;
+    border-radius: 3px;
+    color: @fg_color;
+    padding: 4px 8px;
+}
+
+headerbar button:hover {
+    background-color: @selected_bg_color;
+    border-color: @accent_color;
+}
+
+button {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+    color: @fg_color;
+    padding: 6px 12px;
+}
+
+button:hover {
+    background-color: @selected_bg_color;
+    border-color: @accent_color;
+}
+
+button:active {
+    background-color: @selected_bg_color;
+    border-color: @accent_color;
+}
+
+button:disabled {
+    background-color: @base_color;
+    border-color: @border_color;
+    color: #6a6a6a;
+}
+
+entry, spinbutton, combobox {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 3px;
+    color: @text_color;
+    padding: 4px 8px;
+}
+
+entry:focus, spinbutton:focus, combobox:focus {
+    border-color: @accent_color;
+}
+
+scrollbar {
+    background-color: @base_color;
+}
+
+scrollbar slider {
+    background-color: @border_color;
+    border-radius: 4px;
+    min-width: 10px;
+    min-height: 10px;
+}
+
+scrollbar slider:hover {
+    background-color: @accent_color;
+}
+
+progressbar {
+    background-color: @base_color;
+    border: 1px solid @border_color;
+    border-radius: 3px;
+}
+
+progressbar progress {
+    background-color: @success_color;
+    border-radius: 2px;
+}
+
+menu, .menu {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+}
+
+menuitem {
+    padding: 6px 16px;
+}
+
+menuitem:hover {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+tooltip {
+    background-color: @tooltip_bg_color;
+    border: 2px solid @border_color;
+    color: @tooltip_fg_color;
+    padding: 8px;
+}
+
+.notebook {
+    background-color: @bg_color;
+}
+
+.notebook tab {
+    background-color: @base_color;
+    border: 1px solid @border_color;
+    border-bottom: none;
+    padding: 6px 16px;
+    color: @fg_color;
+}
+
+.notebook tab:checked {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+    border-color: @accent_color;
+}
+
+.sidebar {
+    background-color: @base_color;
+    border-right: 2px solid @border_color;
+}

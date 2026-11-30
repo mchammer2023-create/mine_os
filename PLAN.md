@@ -15,7 +15,7 @@
   - Create `branding/calamares/` stylesheet (`stylesheet.qss`), `branding.desc`, and 5 kid-friendly HTML/QML slides introducing MineOS, Minecraft, Kids Guardrails, Art/Coding, and School Tools.
   - Commit and push Phase 2.
 
-- [ ] **Phase 3: Minecraft Desktop, 9-Slot Hotbar, Avatars, Sounds & Day/Night Cycle**
+- [x] **Phase 3: Minecraft Desktop, 9-Slot Hotbar, Avatars, Sounds & Day/Night Cycle**
   - Create `branding/xfce-desktop/` assets: LightDM panorama config + 6 square SVG/PNG character avatars (`Steve`, `Alex`, `Creeper`, `Fox`, `Axolotl`, `Bee`), 9-slot centered bottom hotbar panel layout (`Modrinth`, `Bedrock`, `Prism`, `YouTube Kids`, `Brave`, `Tux Paint`, `GCompris`, `LibreOffice Writer`, `Files`), Inventory Chest Whisker menu categories (`Play`, `Explore 6-8`, `Build & Code 9-12`, `Create & Office`, `Web`), Day/Sunset/Night wallpaper systemd user timer, and Minecraft click/pop/orb sound theme mapping.
   - Create `chroot-hooks/05-apply-branding.sh` to install all Phase 2 and Phase 3 themes into `/etc/skel` and system paths.
   - Validate with `bash -n`, commit, and push Phase 3.

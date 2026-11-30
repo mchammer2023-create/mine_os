@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Axolotl face - Minecraft style -->
+  <!-- Head background -->
+  <rect x="8" y="8" width="48" height="48" fill="#3B2A1A"/>
+  <!-- Face - pink -->
+  <rect x="16" y="16" width="32" height="32" fill="#E8A8C8"/>
+  <!-- Gills (3 on each side) -->
+  <rect x="12" y="22" width="4" height="12" fill="#E878A0"/>
+  <rect x="12" y="28" width="6" height="8" fill="#E878A0"/>
+  <rect x="12" y="34" width="4" height="10" fill="#E878A0"/>
+  <rect x="48" y="22" width="4" height="12" fill="#E878A0"/>
+  <rect x="48" y="28" width="6" height="8" fill="#E878A0"/>
+  <rect x="48" y="34" width="4" height="10" fill="#E878A0"/>
+  <!-- Eyes (cute) -->
+  <rect x="22" y="26" width="6" height="6" fill="#1A1A1A"/>
+  <rect x="24" y="27" width="2" height="2" fill="#FFFFFF"/>
+  <rect x="36" y="26" width="6" height="6" fill="#1A1A1A"/>
+  <rect x="38" y="27" width="2" height="2" fill="#FFFFFF"/>
+  <!-- Smile -->
+  <rect x="24" y="36" width="16" height="2" fill="#E878A0"/>
+  <!-- Blush -->
+  <rect x="18" y="32" width="6" height="4" fill="#E888A8"/>
+  <rect x="40" y="32" width="6" height="4" fill="#E888A8"/>
+</svg>

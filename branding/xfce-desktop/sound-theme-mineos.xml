@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound-theme name="MineOS" version="1.0">
+  <description>Minecraft UI sound theme for MineOS</description>
+
+  <sound name="button-pressed" file="click.oga"/>
+  <sound name="button-released" file="pop.oga"/>
+  <sound name="dialog-error" file="anvil_break.oga"/>
+  <sound name="dialog-information" file="orb.oga"/>
+  <sound name="dialog-warning" file="creeper_hiss.oga"/>
+  <sound name="dialog-question" file="note_block.oga"/>
+  <sound name="window-new" file="pop.oga"/>
+  <sound name="window-close" file="click.oga"/>
+  <sound name="window-minimized" file="pop.oga"/>
+  <sound name="window-unminimized" file="pop.oga"/>
+  <sound name="notification" file="orb.oga"/>
+  <sound name="message-new-instant" file="orb.oga"/>
+  <sound name="message" file="orb.oga"/>
+  <sound name="phone-incoming-call" file="note_block.oga"/>
+  <sound name="phone-outgoing-call" file="note_block.oga"/>
+  <sound name="system-ready" file="level_up.oga"/>
+  <sound name="system-shutdown" file="anvil_break.oga"/>
+  <sound name="desktop-login" file="level_up.oga"/>
+  <sound name="desktop-logout" file="anvil_break.oga"/>
+  <sound name="trash-empty" file="anvil_break.oga"/>
+  <sound name="device-added" file="pop.oga"/>
+  <sound name="device-removed" file="click.oga"/>
+</sound-theme>

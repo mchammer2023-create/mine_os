@@ -1,0 +1,8 @@
+[Unit]
+Description=MineOS Wallpaper Cycle (Day/Sunset/Night)
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mineos-wallpaper-cycle.sh
+Environment=DISPLAY=:0

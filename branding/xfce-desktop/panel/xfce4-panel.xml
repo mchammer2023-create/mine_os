@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=960;y=1032"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="length-adjust" type="bool" value="true"/>
+      <property name="size" type="uint" value="56"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="9"/>
+        <value type="int" value="10"/>
+      </property>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-image" type="string" value="/usr/share/mineos/panel/hotbar-bg.png"/>
+      <property name="enter-opacity" type="uint" value="99"/>
+      <property name="leave-opacity" type="uint" value="99"/>
+      <property name="autohide-behavior" type="uint" value="0"/>
+    </property>
+  </property>
+  <property name="plugins" type="array">
+    <value type="int" value="1"/>
+    <value type="int" value="2"/>
+    <value type="int" value="3"/>
+    <value type="int" value="4"/>
+    <value type="int" value="5"/>
+    <value type="int" value="6"/>
+    <value type="int" value="7"/>
+    <value type="int" value="8"/>
+    <value type="int" value="9"/>
+    <value type="int" value="10"/>
+    <property name="plugin-1" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/modrinth.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-2" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/mcpelauncher.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-3" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/prismlauncher.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-4" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/youtube-kids.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-5" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/brave-browser.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-6" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/tuxpaint.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-7" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/gcompris-qt.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-8" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/libreoffice-writer.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-9" type="empty">
+      <property name="name" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <value type="string" value="/usr/share/applications/org.xfce.thunar.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-10" type="empty">
+      <property name="name" type="string" value="separator"/>
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+  </property>
+</channel>

@@ -1,0 +1,11 @@
+[Sound Theme]
+Name=MineOS
+Comment=Minecraft-style UI sounds for MineOS
+Inherits=freedesktop
+Directories=stereo
+
+[Desktop Entry]
+Type=SoundTheme
+Name=MineOS
+Comment=Minecraft-style UI sounds
+X-Ubuntu-Gettext-Domain=sound-theme-mineos

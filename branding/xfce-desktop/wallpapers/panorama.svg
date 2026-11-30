@@ -1,0 +1,51 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sky gradient - MineOS panorama -->
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90D9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#87CEEB;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <!-- Large sun -->
+  <circle cx="1600" cy="200" r="100" fill="#FFD700" opacity="0.95"/>
+  <!-- Clouds -->
+  <g fill="white" opacity="0.8">
+    <ellipse cx="150" cy="150" rx="120" ry="60"/>
+    <ellipse cx="500" cy="100" rx="150" ry="70"/>
+    <ellipse cx="900" cy="180" rx="100" ry="50"/>
+    <ellipse cx="1300" cy="120" rx="80" ry="40"/>
+  </g>
+  <!-- Distant mountains -->
+  <g fill="#5A8A3A">
+    <polygon points="0,600 300,300 600,600"/>
+    <polygon points="400,600 700,250 1000,600"/>
+    <polygon points="800,600 1150,200 1500,600"/>
+    <polygon points="1300,600 1700,180 1920,600 1920,1080 0,1080"/>
+  </g>
+  <!-- Grass foreground -->
+  <g fill="#3A7A2A">
+    <rect x="0" y="700" width="1920" height="380"/>
+  </g>
+  <g fill="#2A6A1A">
+    <rect x="0" y="700" width="1920" height="15"/>
+  </g>
+  <!-- Pixel grass blades -->
+  <g fill="#4A8A3A" opacity="0.7">
+    <rect x="50" y="695" width="4" height="20"/>
+    <rect x="100" y="690" width="4" height="25"/>
+    <rect x="200" y="692" width="4" height="18"/>
+    <rect x="400" y="698" width="4" height="22"/>
+    <rect x="800" y="694" width="4" height="20"/>
+    <rect x="1200" y="696" width="4" height="24"/>
+    <rect x="1600" y="693" width="4" height="19"/>
+    <rect x="1800" y="697" width="4" height="21"/>
+  </g>
+  <!-- Flowers -->
+  <g>
+    <circle cx="300" cy="690" r="6" fill="#FF6B9D"/>
+    <circle cx="700" cy="688" r="5" fill="#FFD700"/>
+    <circle cx="1100" cy="692" r="6" fill="#FF6B9D"/>
+    <circle cx="1500" cy="689" r="5" fill="#FFD700"/>
+  </g>
+</svg>

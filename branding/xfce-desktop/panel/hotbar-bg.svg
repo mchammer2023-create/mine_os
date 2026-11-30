@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 56" width="504" height="56">
+  <!-- Minecraft-style hotbar background (9 slots + edges) -->
+  <!-- Dark background -->
+  <rect x="0" y="0" width="504" height="56" fill="#1A1A2E"/>
+  <!-- Slot backgrounds (9 slots, each 50x50 with 3px gap) -->
+  <g fill="#0D0D1A" stroke="#3A3A5A" stroke-width="2">
+    <!-- Slot 1 (Modrinth) -->
+    <rect x="12" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 2 (Bedrock/mcpelauncher) -->
+    <rect x="65" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 3 (Prism) -->
+    <rect x="118" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 4 (YouTube Kids) -->
+    <rect x="171" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 5 (Brave) - center, slightly highlighted -->
+    <rect x="224" y="3" width="50" height="50" rx="4" fill="#1A1A3A" stroke="#FFD700" stroke-width="3"/>
+    <!-- Slot 6 (Tux Paint) -->
+    <rect x="277" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 7 (GCompris) -->
+    <rect x="330" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 8 (LibreOffice Writer) -->
+    <rect x="383" y="3" width="50" height="50" rx="4"/>
+    <!-- Slot 9 (Files/Thunar) -->
+    <rect x="436" y="3" width="50" height="50" rx="4"/>
+  </g>
+  <!-- Selection indicator (for slot 5 - center) -->
+  <rect x="221" y="0" width="56" height="56" fill="none" stroke="#00FF00" stroke-width="3" stroke-dasharray="8,4"/>
+</svg>

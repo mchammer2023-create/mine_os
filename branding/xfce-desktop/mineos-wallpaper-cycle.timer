@@ -1,0 +1,10 @@
+[Unit]
+Description=Run MineOS Wallpaper Cycle hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

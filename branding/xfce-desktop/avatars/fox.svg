@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Fox face - Minecraft style -->
+  <!-- Head background -->
+  <rect x="8" y="8" width="48" height="48" fill="#3B2A1A"/>
+  <!-- Face - orange fur -->
+  <rect x="16" y="16" width="32" height="32" fill="#E87830"/>
+  <!-- White face markings -->
+  <rect x="20" y="22" width="8" height="10" fill="#F0F0F0"/>
+  <rect x="36" y="22" width="8" height="10" fill="#F0F0F0"/>
+  <!-- Ears -->
+  <rect x="18" y="14" width="6" height="8" fill="#E87830"/>
+  <rect x="40" y="14" width="6" height="8" fill="#E87830"/>
+  <rect x="19" y="15" width="4" height="5" fill="#F0F0F0"/>
+  <rect x="41" y="15" width="4" height="5" fill="#F0F0F0"/>
+  <!-- Eyes -->
+  <rect x="22" y="24" width="4" height="4" fill="#1A1A1A"/>
+  <rect x="38" y="24" width="4" height="4" fill="#1A1A1A"/>
+  <!-- Nose -->
+  <rect x="30" y="32" width="4" height="2" fill="#1A1A1A"/>
+  <!-- Whiskers -->
+  <rect x="16" y="28" width="4" height="1" fill="#8B6B4A"/>
+  <rect x="44" y="28" width="4" height="1" fill="#8B6B4A"/>
+  <rect x="16" y="32" width="4" height="1" fill="#8B6B4A"/>
+  <rect x="44" y="32" width="4" height="1" fill="#8B6B4A"/>
+</svg>

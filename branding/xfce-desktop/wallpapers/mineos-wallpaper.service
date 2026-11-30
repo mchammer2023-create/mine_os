@@ -1,0 +1,10 @@
+[Unit]
+Description=MineOS Wallpaper Cycler
+Documentation=https://github.com/mchammer2023-create/mine-os
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mineos-wallpaper-cycle
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=%h/.Xauthority
