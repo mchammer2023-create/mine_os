@@ -30,7 +30,7 @@
   - Create `chroot-hooks/02-install-edu-office.sh` to install apt packages cleanly and assign custom desktop menu categories for **Explore (Ages 6–8)** and **Build & Code (Ages 9–12)**.
   - Validate with `bash -n`, commit, and push Phase 5.
 
-- [ ] **Phase 6: Minecraft Java, Bedrock, Modrinth, FPS Preset & First-Boot Wizard**
+- [x] **Phase 6: Minecraft Java, Bedrock, Modrinth, FPS Preset & First-Boot Wizard**
   - Create `config/flatpaks.list` (`com.modrinth.ModrinthApp`, `org.prismlauncher.PrismLauncher`, `io.mrarm.mcpelauncher`, `org.turbowarp.TurboWarp`).
   - Create `scripts/mineos-java-ram.sh` (auto-caps Java `-Xmx` to `2048M` on <=4 GB RAM or `3584M` on <=8 GB RAM) and `scripts/mineos-firstboot-wizard.sh` (graphical Zenity welcome chest guiding kids/parents through Microsoft Java and Google Play Bedrock sign-in on first login).
   - Create `chroot-hooks/03-install-minecraft.sh` to add Flathub, pre-install all 4 Flatpaks system-wide, pre-seed a Fabric + Sodium + Lithium + FerriteCore profile in `/etc/skel`, and enable the first-boot autostart entry.
