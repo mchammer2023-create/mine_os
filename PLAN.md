@@ -20,7 +20,7 @@
   - Create `chroot-hooks/05-apply-branding.sh` to install all Phase 2 and Phase 3 themes into `/etc/skel` and system paths.
   - Validate with `bash -n`, commit, and push Phase 3.
 
-- [ ] **Phase 4: Brave Browser, YouTube Kids App & `sudo`-Locked Kid Guardrails**
+- [x] **Phase 4: Brave Browser, YouTube Kids App & `sudo`-Locked Kid Guardrails**
   - Create `chroot-hooks/01-install-brave.sh` using Brave's official apt keyring (`/usr/share/keyrings/brave-browser-archive-keyring.gpg`) and repository, plus `root`-owned `/etc/brave/policies/managed/mineos-kids.json` (`ForceYouTubeRestrict: 2`, `ForceGoogleSafeSearch: true`, disabling Brave Wallet, Rewards, Tor, and AI Chat) and curated kid bookmarks.
   - Create `chroot-hooks/04-setup-kids-guardrails.sh` to install the standalone **YouTube Kids** `.desktop` launcher (`brave-browser --app=https://www.youtubekids.com`), lock CleanBrowsing Family DNS (`185.228.168.168`, `185.228.169.168`) in `/etc/NetworkManager/conf.d/99-mineos-dns.conf`, and install `scripts/mineos-timer` (`/usr/local/bin/mineos-timer`) for `sudo`-locked Creeper Bedtime warnings/locks.
   - Validate JSON and Bash scripts, commit, and push Phase 4.

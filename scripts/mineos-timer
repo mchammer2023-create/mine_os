@@ -1,0 +1,81 @@
+#!/bin/bash
+# mineos-timer - Creeper Bedtime lock helper
+# Usage: sudo mineos-timer <minutes>
+# Warns at 5min, 1min, then locks session
+
+set -euo pipefail
+
+if [ "$EUID" -ne 0 ]; then
+    echo "This command must run as root (use sudo)"
+    exit 1
+fi
+
+if [ $# -ne 1 ]; then
+    echo "Usage: sudo mineos-timer <minutes>"
+    echo "Example: sudo mineos-timer 30"
+    exit 1
+fi
+
+MINUTES="$1"
+TOTAL_SECONDS=$((MINUTES * 60))
+WARN_5MIN=300
+WARN_1MIN=60
+
+# Get the graphical user session
+USER=$(loginctl list-sessions --no-legend | grep -E "seat|tty" | head -1 | awk '{print $1}')
+if [ -z "$USER" ]; then
+    USER=$(loginctl list-users --no-legend | head -1 | awk '{print $1}')
+fi
+
+if [ -z "$USER" ]; then
+    echo "No active user session found"
+    exit 1
+fi
+
+USER_UID=$(id -u "$USER")
+DISPLAY=":0"
+DBUS_ADDR="unix:path=/run/user/$USER_UID/bus"
+
+notify_user() {
+    local message="$1"
+    local urgency="$2"
+    sudo -u "$USER" DISPLAY="$DISPLAY" DBUS_SESSION_BUS_ADDRESS="$DBUS_ADDR" \
+        notify-send -u "$urgency" -t 10000 "⛏ MineOS Bedtime" "$message" 2>/dev/null || true
+}
+
+lock_session() {
+    echo "Time's up! Locking session for $USER..."
+    notify_user "🛑 Bedtime! The Creeper says it's time to sleep. Session locked." "critical"
+    sleep 2
+    loginctl lock-session "$USER" 2>/dev/null || \
+    sudo -u "$USER" DISPLAY="$DISPLAY" DBUS_SESSION_BUS_ADDRESS="$DBUS_ADDR" \
+        xfce4-session-logout --fast --lock 2>/dev/null || \
+        loginctl terminate-session "$USER" 2>/dev/null || true
+}
+
+echo "Starting MineOS bedtime timer for $USER: $MINUTES minutes"
+notify_user "⏰ Bedtime timer started: $MINUTES minutes until Creeper bedtime!" "normal"
+
+# Countdown
+remaining=$TOTAL_SECONDS
+while [ $remaining -gt 0 ]; do
+    sleep 1
+    remaining=$((remaining - 1))
+
+    # 5 minute warning
+    if [ $remaining -eq $WARN_5MIN ]; then
+        notify_user "⚠️ 5 minutes until bedtime! Finish your build!" "normal"
+    fi
+
+    # 1 minute warning
+    if [ $remaining -eq $WARN_1MIN ]; then
+        notify_user "⚠️ 1 minute until bedtime! Say goodnight!" "critical"
+    fi
+
+    # Final 10 second countdown
+    if [ $remaining -le 10 ] && [ $remaining -gt 0 ]; then
+        notify_user "💣 $remaining seconds until Creeper explosion... BOOM!" "critical"
+    fi
+done
+
+lock_session
