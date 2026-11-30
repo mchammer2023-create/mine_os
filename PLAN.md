@@ -25,7 +25,7 @@
   - Create `chroot-hooks/04-setup-kids-guardrails.sh` to install the standalone **YouTube Kids** `.desktop` launcher (`brave-browser --app=https://www.youtubekids.com`), lock CleanBrowsing Family DNS (`185.228.168.168`, `185.228.169.168`) in `/etc/NetworkManager/conf.d/99-mineos-dns.conf`, and install `scripts/mineos-timer` (`/usr/local/bin/mineos-timer`) for `sudo`-locked Creeper Bedtime warnings/locks.
   - Validate JSON and Bash scripts, commit, and push Phase 4.
 
-- [ ] **Phase 5: LibreOffice & Age-Tiered Educational Suite (Ages 6–12)**
+- [x] **Phase 5: LibreOffice & Age-Tiered Educational Suite (Ages 6–12)**
   - Create `config/packages-edu-office.list` (`libreoffice-writer`, `libreoffice-calc`, `libreoffice-impress`, `gcompris-qt`, `tuxpaint`, `tuxmath`, `tuxtype`, `kturtle`, `stellarium`, `marble`, `kalzium`).
   - Create `chroot-hooks/02-install-edu-office.sh` to install apt packages cleanly and assign custom desktop menu categories for **Explore (Ages 6–8)** and **Build & Code (Ages 9–12)**.
   - Validate with `bash -n`, commit, and push Phase 5.
