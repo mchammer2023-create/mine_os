@@ -9,7 +9,7 @@
   - Create `scripts/build-iso.sh` (`debootstrap` Ubuntu 24.04 `noble`, mounts `/dev`, `/proc`, `/sys`, runs `chroot-hooks/*.sh`, builds `filesystem.squashfs` with `zstd` compression, generates UEFI + BIOS bootable `mineos-24.04-amd64.iso` with `xorriso`).
   - Validate with `bash -n scripts/build-iso.sh`, commit, and push.
 
-- [ ] **Phase 2: Minecraft Bootloader, Plymouth Splash & Calamares Installer**
+- [x] **Phase 2: Minecraft Bootloader, Plymouth Splash & Calamares Installer**
   - Create `branding/grub-minegrub/install.sh` to clone/install `Lxtharia/minegrub-theme` into `/boot/grub/themes/minegrub` and configure `/etc/default/grub`.
   - Create `branding/plymouth-minecraft/install.sh` to clone/install `nikp123/minecraft-plymouth-theme` as the default Plymouth splash.
   - Create `branding/calamares/` stylesheet (`stylesheet.qss`), `branding.desc`, and 5 kid-friendly HTML/QML slides introducing MineOS, Minecraft, Kids Guardrails, Art/Coding, and School Tools.

@@ -1,0 +1,112 @@
+/* MineOS Calamares Theme - Minecraft Style */
+@import url("qrc:/fonts/minecraft.ttf");
+
+* {
+    font-family: "Minecraft", "DejaVu Sans", sans-serif;
+    color: #e0e0e0;
+    background-color: #1a1a2e;
+}
+
+CalamaresWindow {
+    background: #1a1a2e;
+    border: 3px solid #4a4a6a;
+    border-radius: 8px;
+}
+
+#sidebar {
+    background: #0d0d1a;
+    border-right: 2px solid #4a4a6a;
+}
+
+#sidebarLabel {
+    color: #ffd700;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    background: transparent;
+}
+
+#sidebarLabel[active="true"] {
+    color: #00ff00;
+    background: #2a2a4a;
+}
+
+QPushButton {
+    background: #2a2a4a;
+    border: 2px solid #4a4a6a;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #e0e0e0;
+}
+
+QPushButton:hover {
+    background: #3a3a5a;
+    border-color: #6a6a8a;
+}
+
+QPushButton:pressed {
+    background: #1a1a3a;
+    border-color: #ffd700;
+}
+
+QPushButton:disabled {
+    background: #1a1a2a;
+    border-color: #3a3a4a;
+    color: #6a6a6a;
+}
+
+QLineEdit, QSpinBox, QComboBox {
+    background: #1a1a3a;
+    border: 2px solid #4a4a6a;
+    border-radius: 4px;
+    padding: 6px;
+    color: #e0e0e0;
+    selection-background-color: #4a4a8a;
+}
+
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border-color: #ffd700;
+}
+
+QProgressBar {
+    background: #0d0d1a;
+    border: 2px solid #4a4a6a;
+    border-radius: 4px;
+    text-align: center;
+    color: #ffd700;
+}
+
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #00aa00, stop:1 #00ff00);
+    border-radius: 2px;
+}
+
+QListWidget, QTreeWidget {
+    background: #1a1a3a;
+    border: 2px solid #4a4a6a;
+    border-radius: 4px;
+    outline: none;
+}
+
+QListWidget::item:selected, QTreeWidget::item:selected {
+    background: #3a3a5a;
+    color: #ffd700;
+}
+
+QLabel {
+    background: transparent;
+    color: #e0e0e0;
+}
+
+#welcomeLabel, #moduleLabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+#descriptionLabel {
+    font-size: 13px;
+    color: #b0b0b0;
+}
