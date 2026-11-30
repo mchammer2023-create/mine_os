@@ -4,7 +4,7 @@
   - Create `.gitignore` ignoring `credetials/`, `credentials/`, `*.key`, `*.pem`, `*.token`, `*.iso`, and `work/`.
   - Silently read the GitHub token from `credetials/` or `credentials/`, initialize/connect git remote `origin` (`https://github.com/mchammer2023-create/mine-os.git`), pull/rebase if remote history exists, create all directories (`config/`, `branding/{grub-minegrub,plymouth-minecraft,calamares,xfce-desktop}`, `chroot-hooks/`, `scripts/`, `.github/workflows/`), and push Phase 0.
 
-- [ ] **Phase 1: Core Package Lists & Base ISO Builder**
+- [x] **Phase 1: Core Package Lists & Base ISO Builder**
   - Create `config/packages-base.list` (`ubuntu-standard`, `linux-generic`, `xfce4`, `xfce4-goodies`, `lightdm`, `lightdm-gtk-greeter`, `calamares`, `calamares-settings-ubuntu`, `network-manager`, `zram-config`, `earlyoom`, `flatpak`, `pipewire`, `pipewire-pulse`, `mesa-utils`, `libgl1-mesa-dri`, `openjdk-21-jre`, `zenity`, `curl`, `ca-certificates`).
   - Create `scripts/build-iso.sh` (`debootstrap` Ubuntu 24.04 `noble`, mounts `/dev`, `/proc`, `/sys`, runs `chroot-hooks/*.sh`, builds `filesystem.squashfs` with `zstd` compression, generates UEFI + BIOS bootable `mineos-24.04-amd64.iso` with `xorriso`).
   - Validate with `bash -n scripts/build-iso.sh`, commit, and push.
