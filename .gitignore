@@ -1,0 +1,20 @@
+# Credentials and secrets
+credetials/
+credentials/
+*.key
+*.pem
+*.token
+
+# Build artifacts
+*.iso
+work/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
