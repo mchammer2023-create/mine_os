@@ -36,6 +36,6 @@
   - Create `chroot-hooks/03-install-minecraft.sh` to add Flathub, pre-install all 4 Flatpaks system-wide, pre-seed a Fabric + Sodium + Lithium + FerriteCore profile in `/etc/skel`, and enable the first-boot autostart entry.
   - Validate with `bash -n`, commit, and push Phase 6.
 
-- [ ] **Phase 7: GitHub Actions Cloud ISO Builder & Release Trigger**
+- [x] **Phase 7: GitHub Actions Cloud ISO Builder & Release Trigger**
   - Create `.github/workflows/build-iso.yml` triggered on `workflow_dispatch` and pushes to `main` touching build files. Free disk space on the runner first, install `debootstrap`, `squashfs-tools`, `xorriso`, `grub-pc-bin`, `grub-efi-amd64-bin`, `mtools`, run `sudo bash scripts/build-iso.sh`, generate `SHA256SUMS.txt`, and upload `mineos-24.04-amd64.iso` to GitHub Releases via `softprops/action-gh-release@v2`.
   - Commit and push Phase 7, verify the GitHub Actions workflow starts cleanly, and report the Releases URL.

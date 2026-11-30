@@ -1,0 +1,96 @@
+name: Build MineOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'config/**'
+      - 'branding/**'
+      - 'chroot-hooks/**'
+      - 'scripts/**'
+      - '.github/workflows/build-iso.yml'
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  build-iso:
+    name: Build ISO (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
+          df -h /
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
+            imagemagick git curl gpg
+
+      - name: Build ISO
+        run: |
+          sudo bash scripts/build-iso.sh
+
+      - name: Verify ISO
+        run: |
+          ls -lh work/output/
+          sha256sum work/output/mineos-24.04-amd64.iso
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        with:
+          tag_name: mineos-24.04-${{ github.run_number }}
+          name: MineOS 24.04 AMD64 ISO (Build #${{ github.run_number }})
+          draft: false
+          prerelease: false
+          files: |
+            work/output/mineos-24.04-amd64.iso
+            work/output/SHA256SUMS.txt
+          body: |
+            ## MineOS 24.04 LTS - Minecraft-themed Linux for Kids
+
+            **Build:** #${{ github.run_number }}
+            **Date:** ${{ github.event.head_commit.timestamp }}
+            **Commit:** ${{ github.sha }}
+
+            ### Download
+            - `mineos-24.04-amd64.iso` - Bootable ISO (UEFI + BIOS)
+            - `SHA256SUMS.txt` - SHA256 checksums for verification
+
+            ### Features
+            - Ubuntu 24.04 LTS (Noble) base with XFCE4
+            - Minecraft GRUB theme (minegrub) & Plymouth boot splash
+            - Calamares installer with 5 kid-friendly slides
+            - 9-slot hotbar panel: Modrinth, Bedrock, Prism, YouTube Kids, Brave, Tux Paint, GCompris, LibreOffice Writer, Files
+            - Inventory Chest Whisker menu with age-tiered categories
+            - Day/Sunset/Night dynamic wallpapers
+            - Brave Browser with kid-safe policies (YouTube restrict, SafeSearch, no Wallet/Rewards/Tor/AI)
+            - CleanBrowsing Family DNS locked
+            - `sudo mineos-timer <mins>` Creeper Bedtime lock
+            - Educational suite: GCompris, Tux Paint/Math/Type, KTurtle, Stellarium, Marble, Kalzium, LibreOffice, TurboWarp
+            - Minecraft: Modrinth, Prism Launcher (Fabric+Sodium+Lithium+FerriteCore), mcpe-launcher, TurboWarp
+            - Auto Java RAM tuning (2GB/3.5GB/6GB based on system RAM)
+            - First-boot welcome wizard
+
+            ### Verification
+            ```bash
+            sha256sum -c SHA256SUMS.txt
+            ```
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
