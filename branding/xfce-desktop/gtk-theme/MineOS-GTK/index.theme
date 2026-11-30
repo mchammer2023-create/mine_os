@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=MineOS-GTK
+Comment=Minecraft-themed GTK theme for MineOS
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=MineOS-GTK
+IconTheme=MineOS-Icons
+CursorTheme=MineOS-Cursors

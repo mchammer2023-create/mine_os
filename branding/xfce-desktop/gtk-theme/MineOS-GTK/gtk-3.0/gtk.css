@@ -1,0 +1,324 @@
+/* MineOS GTK Theme - Minecraft Style */
+/* Colors */
+@define-color bg_color #1a1a2e;
+@define-color fg_color #e0e0e0;
+@define-color base_color #0d0d1a;
+@define-color text_color #e0e0e0;
+@define-color selected_bg_color #3a3a5a;
+@define-color selected_fg_color #ffd700;
+@define-color tooltip_bg_color #1a1a2e;
+@define-color tooltip_fg_color #e0e0e0;
+@define-color border_color #4a4a6a;
+@define-color accent_color #00aa00;
+@define-color accent_fg_color #ffffff;
+@define-color warning_bg_color #8a4a1a;
+@define-color warning_fg_color #ffd700;
+@define-color error_bg_color #8a1a1a;
+@define-color error_fg_color #ffffff;
+
+/* Font */
+@define-color font_family "DejaVu Sans";
+@define-color font_size 11;
+
+/* Default styles */
+* {
+    font-family: @font_family;
+    font-size: @font_size;
+    color: @fg_color;
+    background-color: @bg_color;
+}
+
+window {
+    background-color: @bg_color;
+}
+
+headerbar {
+    background-color: @base_color;
+    border-bottom: 2px solid @border_color;
+    color: @fg_color;
+}
+
+headerbar button {
+    background-color: @bg_color;
+    border: 1px solid @border_color;
+    border-radius: 4px;
+    color: @fg_color;
+    padding: 4px 8px;
+}
+
+headerbar button:hover {
+    background-color: @selected_bg_color;
+    border-color: @accent_color;
+}
+
+headerbar button:active {
+    background-color: @accent_color;
+    color: @accent_fg_color;
+}
+
+.button {
+    background-color: @bg_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: @fg_color;
+    transition: all 100ms ease;
+}
+
+.button:hover {
+    background-color: @selected_bg_color;
+    border-color: #6a6a8a;
+}
+
+.button:active {
+    background-color: @accent_color;
+    border-color: @accent_color;
+    color: @accent_fg_color;
+}
+
+.button:disabled {
+    background-color: #1a1a2a;
+    border-color: #3a3a4a;
+    color: #6a6a6a;
+}
+
+.button.suggested-action {
+    background-color: @accent_color;
+    border-color: @accent_color;
+    color: @accent_fg_color;
+}
+
+.button.suggested-action:hover {
+    background-color: #00cc00;
+    border-color: #00cc00;
+}
+
+.button.destructive-action {
+    background-color: @error_bg_color;
+    border-color: @error_bg_color;
+    color: @error_fg_color;
+}
+
+.button.destructive-action:hover {
+    background-color: #aa1a1a;
+    border-color: #aa1a1a;
+}
+
+.entry, .spinbutton, .combobox {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+    padding: 6px;
+    color: @text_color;
+}
+
+.entry:focus, .spinbutton:focus, .combobox:focus {
+    border-color: @accent_color;
+}
+
+.checkbutton, .radiobutton {
+    color: @fg_color;
+}
+
+.checkbutton check, .radiobutton radio {
+    border: 2px solid @border_color;
+    background-color: @base_color;
+    border-radius: 2px;
+}
+
+.checkbutton check:checked, .radiobutton radio:checked {
+    background-color: @accent_color;
+    border-color: @accent_color;
+}
+
+.scale {
+    background-color: transparent;
+}
+
+.scale trough {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+    min-height: 8px;
+}
+
+.scale slider {
+    background-color: @accent_color;
+    border: 2px solid @accent_color;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+}
+
+.progressbar {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+}
+
+.progressbar progress {
+    background: linear-gradient(to right, @accent_color, #00ff00);
+    border-radius: 2px;
+}
+
+.scrollbar {
+    background-color: @base_color;
+}
+
+.scrollbar slider {
+    background-color: @border_color;
+    border-radius: 4px;
+    min-width: 10px;
+    min-height: 10px;
+}
+
+.scrollbar slider:hover {
+    background-color: #6a6a8a;
+}
+
+.menu, .context-menu {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+}
+
+.menuitem {
+    padding: 8px 16px;
+    color: @fg_color;
+}
+
+.menuitem:hover {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+.separator {
+    background-color: @border_color;
+    margin: 4px 8px;
+}
+
+.tooltip {
+    background-color: @tooltip_bg_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: @tooltip_fg_color;
+}
+
+.notebook {
+    background-color: @bg_color;
+}
+
+.notebook tab {
+    background-color: @bg_color;
+    border: 2px solid @border_color;
+    border-bottom: none;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    padding: 8px 16px;
+    color: @fg_color;
+}
+
+.notebook tab:checked {
+    background-color: @selected_bg_color;
+    border-color: @accent_color;
+    color: @selected_fg_color;
+}
+
+.frame {
+    border: 2px solid @border_color;
+    border-radius: 4px;
+}
+
+.frame > label {
+    color: @fg_color;
+    padding: 4px 8px;
+}
+
+.expander {
+    color: @fg_color;
+}
+
+.level-bar {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+}
+
+.level-bar fill {
+    background-color: @accent_color;
+    border-radius: 2px;
+}
+
+.level-bar fill.block.warning {
+    background-color: @warning_bg_color;
+}
+
+.level-bar fill.block.error {
+    background-color: @error_bg_color;
+}
+
+.pane-separator {
+    background-color: @border_color;
+    width: 2px;
+    height: 2px;
+}
+
+.sidebar {
+    background-color: @base_color;
+    border-right: 2px solid @border_color;
+}
+
+.view {
+    background-color: @base_color;
+    color: @text_color;
+}
+
+.view:selected {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+.treeview {
+    background-color: @base_color;
+}
+
+.treeview:selected {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+.list-box {
+    background-color: @base_color;
+}
+
+.list-box-row {
+    background-color: @base_color;
+    border-bottom: 1px solid @border_color;
+    padding: 8px;
+}
+
+.list-box-row:selected {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+.list-box-row:hover {
+    background-color: #2a2a4a;
+}
+
+.popover {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 4px;
+}
+
+.popover:backdrop {
+    background-color: @bg_color;
+}
+
+.csd-popover {
+    background-color: @base_color;
+    border: 2px solid @border_color;
+    border-radius: 8px;
+}

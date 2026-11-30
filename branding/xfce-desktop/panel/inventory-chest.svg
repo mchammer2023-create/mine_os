@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Minecraft Chest Icon for Whisker Menu -->
+  <!-- Chest base -->
+  <rect x="8" y="20" width="48" height="36" fill="#5D4037" stroke="#3E2723" stroke-width="2" rx="2"/>
+  <!-- Chest lid -->
+  <rect x="8" y="12" width="48" height="12" fill="#6D4C41" stroke="#3E2723" stroke-width="2"/>
+  <rect x="8" y="12" width="48" height="4" fill="#8D6E63"/>
+  <!-- Lock/clasp -->
+  <rect x="28" y="24" width="8" height="8" fill="#3E2723" rx="1"/>
+  <rect x="30" y="26" width="4" height="4" fill="#FFD700" rx="1"/>
+  <!-- Wood grain lines -->
+  <g stroke="#4E342E" stroke-width="1" opacity="0.5">
+    <line x1="8" y1="28" x2="56" y2="28"/>
+    <line x1="8" y1="36" x2="56" y2="36"/>
+    <line x1="8" y1="44" x2="56" y2="44"/>
+    <line x1="20" y1="20" x2="20" y2="56"/>
+    <line x1="44" y1="20" x2="44" y2="56"/>
+  </g>
+</svg>

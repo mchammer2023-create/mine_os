@@ -1,52 +1,85 @@
-<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
-  <!-- Sky gradient - night -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- MineOS Night Wallpaper - Minecraft Overworld at night -->
   <defs>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#0D0D2B;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1A1A4A;stop-opacity:1" />
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A1A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1A1A3A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2A2A4A;stop-opacity:1" />
     </linearGradient>
+    <linearGradient id="grassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2A4A1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A2A0A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dirtGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3A2A1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A1A0A;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#E0E0F0;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#A0A0C0;stop-opacity:0.4" />
+    </radialGradient>
   </defs>
-  <rect width="1920" height="1080" fill="url(#sky)"/>
-  <!-- Moon -->
-  <circle cx="200" cy="150" r="60" fill="#E0E0E0" opacity="0.9"/>
-  <!-- Moon craters -->
-  <g fill="#B0B0B0" opacity="0.5">
-    <circle cx="180" cy="130" r="8"/>
-    <circle cx="230" cy="140" r="10"/>
-    <circle cx="200" cy="180" r="6"/>
-    <circle cx="160" cy="170" r="7"/>
-  </g>
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGradient)"/>
   <!-- Stars -->
-  <g fill="white">
-    <circle cx="100" cy="80" r="2"/><circle cx="300" cy="50" r="1"/><circle cx="500" cy="120" r="2"/>
-    <circle cx="700" cy="80" r="1"/><circle cx="900" cy="40" r="2"/><circle cx="1100" cy="100" r="1"/>
-    <circle cx="1300" cy="60" r="2"/><circle cx="1500" cy="130" r="1"/><circle cx="1700" cy="80" r="2"/>
-    <circle cx="400" cy="200" r="1"/><circle cx="800" cy="180" r="2"/><circle cx="1200" cy="150" r="1"/>
-    <circle cx="1600" cy="200" r="2"/><circle cx="1800" cy="100" r="1"/><circle cx="600" cy="30" r="2"/>
+  <g fill="#FFFFFF">
+    <!-- Big bright stars -->
+    <circle cx="150" cy="100" r="3" opacity="1"/>
+    <circle cx="400" cy="80" r="2.5" opacity="0.9"/>
+    <circle cx="700" cy="150" r="3" opacity="1"/>
+    <circle cx="1000" cy="90" r="2.5" opacity="0.9"/>
+    <circle cx="1300" cy="120" r="3" opacity="1"/>
+    <circle cx="1600" cy="80" r="2.5" opacity="0.9"/>
+    <circle cx="1800" cy="140" r="3" opacity="1"/>
+    <!-- Medium stars -->
+    <circle cx="250" cy="200" r="2" opacity="0.7"/>
+    <circle cx="550" cy="180" r="1.5" opacity="0.6"/>
+    <circle cx="850" cy="220" r="2" opacity="0.7"/>
+    <circle cx="1150" cy="180" r="1.5" opacity="0.6"/>
+    <circle cx="1450" cy="210" r="2" opacity="0.7"/>
+    <circle cx="1750" cy="190" r="1.5" opacity="0.6"/>
+    <!-- Small stars (many) -->
+    <circle cx="300" cy="300" r="1" opacity="0.5"/>
+    <circle cx="600" cy="280" r="1" opacity="0.5"/>
+    <circle cx="900" cy="320" r="1" opacity="0.5"/>
+    <circle cx="1200" cy="280" r="1" opacity="0.5"/>
+    <circle cx="1500" cy="310" r="1" opacity="0.5"/>
+    <circle cx="1800" cy="290" r="1" opacity="0.5"/>
+    <circle cx="100" cy="250" r="1" opacity="0.4"/>
+    <circle cx="500" cy="350" r="1" opacity="0.4"/>
+    <circle cx="1700" cy="250" r="1" opacity="0.4"/>
   </g>
-  <!-- Grass blocks -->
-  <g fill="#1B5E20">
-    <rect x="0" y="800" width="1920" height="20"/>
-    <rect x="0" y="820" width="1920" height="260" fill="#0D4D1A"/>
+  <!-- Moon -->
+  <circle cx="200" cy="200" r="120" fill="url(#moonGlow)" opacity="0.3"/>
+  <circle cx="200" cy="200" r="80" fill="#F0F0F0" opacity="0.9"/>
+  <circle cx="200" cy="200" r="60" fill="#E0E0F0" opacity="0.8"/>
+  <!-- Moon craters -->
+  <circle cx="170" cy="170" r="12" fill="#C0C0D0" opacity="0.5"/>
+  <circle cx="230" cy="190" r="8" fill="#C0C0D0" opacity="0.5"/>
+  <circle cx="190" cy="240" r="10" fill="#C0C0D0" opacity="0.5"/>
+  <circle cx="250" cy="220" r="6" fill="#C0C0D0" opacity="0.5"/>
+  <!-- Distant mountains (very dark) -->
+  <g fill="#1A1A2A" opacity="0.8">
+    <polygon points="0,600 300,400 600,600"/>
+    <polygon points="400,600 700,350 1000,600"/>
+    <polygon points="800,600 1100,380 1400,600"/>
+    <polygon points="1200,600 1500,360 1800,600"/>
+    <polygon points="1600,600 1920,400 1920,600"/>
   </g>
-  <!-- Dirt layer -->
-  <g fill="#3E2723">
-    <rect x="0" y="1080" width="1920" height="200"/>
+  <!-- Grass blocks (top layer) - very dim -->
+  <g fill="url(#grassGradient)">
+    <rect x="0" y="600" width="1920" height="60"/>
   </g>
-  <!-- Silhouette trees -->
-  <g fill="#0A0A0A">
-    <rect x="300" y="550" width="80" height="250"/>
-    <rect x="280" y="500" width="120" height="60"/>
-    <rect x="290" y="450" width="100" height="60"/>
-    <rect x="1400" y="580" width="60" height="220"/>
-    <rect x="1370" y="530" width="100" height="60"/>
-    <rect x="1380" y="480" width="80" height="60"/>
-  </g>
-  <!-- Glowing eyes in distance -->
-  <g fill="#FF1744" opacity="0.7">
-    <rect x="600" y="700" r="3" width="6" height="6"/>
-    <rect x="610" y="700" r="3" width="6" height="6"/>
-    <rect x="1000" y="720" r="3" width="6" height="6"/>
-    <rect x="1010" y="720" r="3" width="6" height="6"/>
-  </g>
+  <!-- Dirt layers -->
+  <rect x="0" y="660" width="1920" height="420" fill="url(#dirtGradient)"/>
+  <!-- Stone layer bottom -->
+  <rect x="0" y="1080" width="1920" height="100" fill="#1A1A1A"/>
+  <!-- Glowing ores in stone (subtle) -->
+  <circle cx="300" cy="1000" r="4" fill="#00FFAA" opacity="0.3"/>
+  <circle cx="800" cy="1020" r="3" fill="#AA00FF" opacity="0.3"/>
+  <circle cx="1400" cy="980" r="4" fill="#FFD700" opacity="0.3"/>
+  <!-- MineOS text -->
+  <text x="960" y="1000" font-family="Minecraft, DejaVu Sans" font-size="72" fill="#8080E0" text-anchor="middle" opacity="0.4">MineOS</text>
+  <text x="960" y="1050" font-family="Minecraft, DejaVu Sans" font-size="24" fill="#6060A0" text-anchor="middle" opacity="0.6">Night in the Overworld • Sweet Dreams</text>
 </svg>
