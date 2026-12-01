@@ -25,10 +25,7 @@ main() {
     echo "=== MineOS ISO Builder ==="
     echo "Work directory: ${WORK_DIR}"
 
-    # Free space
-    apt-get update && apt-get install -y debootstrap squashfs-tools xorriso \
-        grub-pc-bin grub-efi-amd64-bin mtools dosfstools
-
+    # Build deps already installed by workflow step
     # Clean previous build
     rm -rf "${WORK_DIR}"
     mkdir -p "${CHROOT_DIR}" "${ISO_DIR}/boot/grub" "${OUTPUT_DIR}"
