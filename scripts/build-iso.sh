@@ -33,7 +33,7 @@ main() {
     # Build deps already installed by workflow step
     # Clean previous build
     rm -rf "${WORK_DIR}"
-    mkdir -p "${CHROOT_DIR}" "${ISO_DIR}/boot/grub" "${OUTPUT_DIR}"
+    mkdir -p "${CHROOT_DIR}" "${ISO_DIR}/boot/grub" "${ISO_DIR}/casper" "${OUTPUT_DIR}"
 
     # Debootstrap minimal base system (no --include or --components to avoid parsing issues)
     echo "=== Debootstrapping ${DISTRO} ==="
