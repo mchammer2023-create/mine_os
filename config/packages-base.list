@@ -5,7 +5,6 @@ xfce4-goodies
 lightdm
 lightdm-gtk-greeter
 calamares
-calamares-settings-ubuntu
 network-manager
 zram-config
 earlyoom
