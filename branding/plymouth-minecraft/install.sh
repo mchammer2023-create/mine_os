@@ -25,7 +25,14 @@ if [ -z "${PLYMOUTH_FILE}" ]; then
 fi
 
 # Set as default Plymouth theme
-/usr/sbin/plymouth-set-default-theme -R "$(basename "${PLYMOUTH_FILE}" .plymouth)"
+PLYMOUTH_SET_THEME=$(command -v plymouth-set-default-theme || true)
+if [ -z "${PLYMOUTH_SET_THEME}" ]; then
+    echo "ERROR: plymouth-set-default-theme not found in PATH"
+    echo "Searching for plymouth binaries..."
+    find /usr -name "plymouth*" -type f 2>/dev/null | head -20
+    exit 1
+fi
+"${PLYMOUTH_SET_THEME}" -R "$(basename "${PLYMOUTH_FILE}" .plymouth)"
 
 # Update initramfs
 update-initramfs -u
