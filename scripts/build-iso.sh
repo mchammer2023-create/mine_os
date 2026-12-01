@@ -48,7 +48,7 @@ main() {
 
     # Copy package lists and scripts into chroot
     cp "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/"
-    cp -r "${CHROOT_HOOKS}" "${CHROOT_DIR}/tmp/"
+    cp -r "${CHROOT_HOOKS}"/. "${CHROOT_DIR}/tmp/"
 
     # Install ALL packages in chroot (base + desktop) to avoid debootstrap issues
     echo "=== Installing base and desktop packages in chroot ==="
