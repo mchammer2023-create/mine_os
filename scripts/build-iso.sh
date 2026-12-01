@@ -56,6 +56,7 @@ main() {
 
     # Copy scripts to /tmp/scripts/
     cp "${SCRIPTS_DIR}"/mineos-*.sh "${CHROOT_DIR}/tmp/scripts/"
+    cp "${SCRIPTS_DIR}"/mineos-timer "${CHROOT_DIR}/tmp/scripts/"
 
     # Copy chroot hooks to /tmp/chroot-hooks/
     cp -r "${CHROOT_HOOKS}"/. "${CHROOT_DIR}/tmp/chroot-hooks/"
