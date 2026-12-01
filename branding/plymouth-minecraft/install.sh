@@ -25,7 +25,7 @@ if [ -z "${PLYMOUTH_FILE}" ]; then
 fi
 
 # Set as default Plymouth theme
-plymouth-set-default-theme -R "$(basename "${PLYMOUTH_FILE}" .plymouth)"
+/usr/sbin/plymouth-set-default-theme -R "$(basename "${PLYMOUTH_FILE}" .plymouth)"
 
 # Update initramfs
 update-initramfs -u
