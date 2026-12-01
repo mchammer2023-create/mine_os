@@ -24,15 +24,10 @@ if [ -z "${PLYMOUTH_FILE}" ]; then
     exit 1
 fi
 
-# Set as default Plymouth theme
-PLYMOUTH_SET_THEME=$(command -v plymouth-set-default-theme || true)
-if [ -z "${PLYMOUTH_SET_THEME}" ]; then
-    echo "ERROR: plymouth-set-default-theme not found in PATH"
-    echo "Searching for plymouth binaries..."
-    find /usr -name "plymouth*" -type f 2>/dev/null | head -20
-    exit 1
-fi
-"${PLYMOUTH_SET_THEME}" -R "$(basename "${PLYMOUTH_FILE}" .plymouth)"
+# Set as default Plymouth theme using update-alternatives (standard Debian/Ubuntu way)
+THEME_NAME=$(basename "${PLYMOUTH_FILE}" .plymouth)
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "${THEME_DIR}/${THEME_NAME}.plymouth" 100
+update-alternatives --set default.plymouth "${THEME_DIR}/${THEME_NAME}.plymouth"
 
 # Update initramfs
 update-initramfs -u
