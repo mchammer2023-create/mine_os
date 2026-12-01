@@ -32,9 +32,9 @@ main() {
     rm -rf "${WORK_DIR}"
     mkdir -p "${CHROOT_DIR}" "${ISO_DIR}/boot/grub" "${OUTPUT_DIR}"
 
-    # Debootstrap base system
+    # Debootstrap base system (include universe for calamares, lightdm, flatpak, xfce4, etc.)
     echo "=== Debootstrapping ${DISTRO} ==="
-    debootstrap --arch="${ARCH}" --include=$(tr '\n' ',' < "${PACKAGES_BASE}" | sed 's/,$//') \
+    debootstrap --arch="${ARCH}" --components=main,universe --include=$(tr '\n' ',' < "${PACKAGES_BASE}" | sed 's/,$//') \
         "${DISTRO}" "${CHROOT_DIR}" http://archive.ubuntu.com/ubuntu/
 
     # Mount pseudo filesystems
