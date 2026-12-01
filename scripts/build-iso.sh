@@ -32,7 +32,7 @@ main() {
 
     # Debootstrap base system (include universe for calamares, lightdm, flatpak, xfce4, etc.)
     echo "=== Debootstrapping ${DISTRO} ==="
-    debootstrap --arch="${ARCH}" --components=main,universe --include=$(tr '\n' ',' < "${PACKAGES_BASE}" | sed 's/,$//') \
+    /usr/sbin/debootstrap --arch="${ARCH}" --components=main,universe --include=$(tr '\n' ',' < "${PACKAGES_BASE}" | sed 's/,$//') \
         "${DISTRO}" "${CHROOT_DIR}" http://archive.ubuntu.com/ubuntu/
 
     # Mount pseudo filesystems

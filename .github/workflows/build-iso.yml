@@ -44,7 +44,7 @@ jobs:
 
       - name: Build ISO
         run: |
-          sudo bash scripts/build-iso.sh
+          sudo -E bash scripts/build-iso.sh
 
       - name: Verify ISO
         run: |
