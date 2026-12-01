@@ -27,7 +27,7 @@ mkdir -p "${MINECRAFT_DIR}/versions"
 
 # Create a launcher profile JSON for Prism
 PRISM_DIR="/etc/skel/.local/share/PrismLauncher"
-mkdir -p "${PRISM_DIR}/instances"
+mkdir -p "${PRISM_DIR}/instances/Fabric-FPS"
 
 # Create instance configuration for optimized Fabric profile
 cat > "${PRISM_DIR}/instances/Fabric-FPS/minecraft" <<'PROFILEEOF'
