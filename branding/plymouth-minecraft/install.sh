@@ -25,9 +25,9 @@ if [ -z "${PLYMOUTH_FILE}" ]; then
 fi
 
 # Set as default Plymouth theme using update-alternatives (standard Debian/Ubuntu way)
-THEME_NAME=$(basename "${PLYMOUTH_FILE}" .plymouth)
-update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "${THEME_DIR}/${THEME_NAME}.plymouth" 100
-update-alternatives --set default.plymouth "${THEME_DIR}/${THEME_NAME}.plymouth"
+# Use the actual found file path directly
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "${PLYMOUTH_FILE}" 100
+update-alternatives --set default.plymouth "${PLYMOUTH_FILE}"
 
 # Update initramfs
 update-initramfs -u
