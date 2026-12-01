@@ -53,7 +53,7 @@ main() {
     # Install ALL packages in chroot (base + desktop) to avoid debootstrap issues
     echo "=== Installing base and desktop packages in chroot ==="
     chroot "${CHROOT_DIR}" apt-get update
-    chroot "${CHROOT_DIR}" apt-get install -y $(grep -v '^#' "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" | tr '\n' ' ')
+    chroot "${CHROOT_DIR}" apt-get install -y $(grep -h -v '^#' "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" | tr '\n' ' ')
 
     # Run chroot hooks
     echo "=== Running chroot hooks ==="
@@ -67,7 +67,7 @@ main() {
     if [ -f "${PACKAGES_EDU}" ]; then
         echo "=== Installing educational packages ==="
         chroot "${CHROOT_DIR}" apt-get update
-        chroot "${CHROOT_DIR}" apt-get install -y $(grep -v '^#' "${PACKAGES_EDU}" | tr '\n' ' ')
+        chroot "${CHROOT_DIR}" apt-get install -y $(grep -h -v '^#' "${PACKAGES_EDU}" | tr '\n' ' ')
     fi
 
     # Setup GRUB
