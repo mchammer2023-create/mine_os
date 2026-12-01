@@ -72,8 +72,9 @@ main() {
     echo "=== Running chroot hooks ==="
     for hook in "${CHROOT_DIR}/tmp/chroot-hooks"/*.sh; do
         [ -f "${hook}" ] || continue
-        echo "Running $(basename "${hook}")..."
-        chroot "${CHROOT_DIR}" /bin/bash "$hook"
+        hook_name=$(basename "${hook}")
+        echo "Running ${hook_name}..."
+        chroot "${CHROOT_DIR}" /bin/bash "/tmp/chroot-hooks/${hook_name}"
     done
 
     # Install educational packages
