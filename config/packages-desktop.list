@@ -1,0 +1,16 @@
+# Packages installed in chroot after debootstrap (heavy desktop packages)
+xfce4
+xfce4-goodies
+lightdm
+lightdm-gtk-greeter
+calamares
+network-manager
+zram-config
+earlyoom
+flatpak
+pipewire
+pipewire-pulse
+mesa-utils
+libgl1-mesa-dri
+openjdk-21-jre
+zenity

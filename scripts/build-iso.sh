@@ -11,6 +11,7 @@ CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
 OUTPUT_DIR="${WORK_DIR}/output"
 PACKAGES_BASE="config/packages-base.list"
+PACKAGES_DESKTOP="config/packages-desktop.list"
 PACKAGES_EDU="config/packages-edu-office.list"
 FLATPAKS_LIST="config/flatpaks.list"
 
@@ -43,8 +44,13 @@ main() {
     mount --bind /sys "${CHROOT_DIR}/sys"
 
     # Copy package lists and scripts into chroot
-    cp "${PACKAGES_BASE}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/"
+    cp "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/"
     cp -r chroot-hooks "${CHROOT_DIR}/tmp/"
+
+    # Install desktop packages in chroot (avoids debootstrap KDE config issues)
+    echo "=== Installing desktop packages in chroot ==="
+    chroot "${CHROOT_DIR}" apt-get update
+    chroot "${CHROOT_DIR}" apt-get install -y $(grep -v '^#' "${PACKAGES_DESKTOP}" | tr '\n' ' ')
 
     # Run chroot hooks
     echo "=== Running chroot hooks ==="
