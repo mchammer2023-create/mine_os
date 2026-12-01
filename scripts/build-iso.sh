@@ -10,10 +10,13 @@ WORK_DIR="/work"
 CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
 OUTPUT_DIR="${WORK_DIR}/output"
-PACKAGES_BASE="config/packages-base.list"
-PACKAGES_DESKTOP="config/packages-desktop.list"
-PACKAGES_EDU="config/packages-edu-office.list"
-FLATPAKS_LIST="config/flatpaks.list"
+# Use GITHUB_WORKSPACE if available (GitHub Actions), otherwise use script directory
+REPO_ROOT="${GITHUB_WORKSPACE:-$(dirname "$(realpath "$0")")/..}"
+PACKAGES_BASE="${REPO_ROOT}/config/packages-base.list"
+PACKAGES_DESKTOP="${REPO_ROOT}/config/packages-desktop.list"
+PACKAGES_EDU="${REPO_ROOT}/config/packages-edu-office.list"
+FLATPAKS_LIST="${REPO_ROOT}/config/flatpaks.list"
+CHROOT_HOOKS="${REPO_ROOT}/chroot-hooks"
 
 cleanup() {
     umount -R "${CHROOT_DIR}" 2>/dev/null || true
@@ -45,7 +48,7 @@ main() {
 
     # Copy package lists and scripts into chroot
     cp "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/"
-    cp -r chroot-hooks "${CHROOT_DIR}/tmp/"
+    cp -r "${CHROOT_HOOKS}" "${CHROOT_DIR}/tmp/"
 
     # Install ALL packages in chroot (base + desktop) to avoid debootstrap issues
     echo "=== Installing base and desktop packages in chroot ==="
@@ -54,7 +57,7 @@ main() {
 
     # Run chroot hooks
     echo "=== Running chroot hooks ==="
-    for hook in chroot-hooks/*.sh; do
+    for hook in "${CHROOT_HOOKS}"/*.sh; do
         [ -f "${hook}" ] || continue
         echo "Running ${hook}..."
         chroot "${CHROOT_DIR}" /bin/bash "/tmp/$(basename "${hook}")"
