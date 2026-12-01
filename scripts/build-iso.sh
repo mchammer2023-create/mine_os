@@ -30,9 +30,9 @@ main() {
     rm -rf "${WORK_DIR}"
     mkdir -p "${CHROOT_DIR}" "${ISO_DIR}/boot/grub" "${OUTPUT_DIR}"
 
-    # Debootstrap base system (include universe for calamares, lightdm, flatpak, xfce4, etc.)
+    # Debootstrap minimal base system (no --include or --components to avoid parsing issues)
     echo "=== Debootstrapping ${DISTRO} ==="
-    /usr/sbin/debootstrap --arch="${ARCH}" --components=main,universe --include=$(tr '\n' ',' < "${PACKAGES_BASE}" | sed 's/,$//') \
+    /usr/sbin/debootstrap --arch="${ARCH}" \
         "${DISTRO}" "${CHROOT_DIR}" http://archive.ubuntu.com/ubuntu/
 
     # Mount pseudo filesystems
@@ -40,14 +40,17 @@ main() {
     mount --bind /proc "${CHROOT_DIR}/proc"
     mount --bind /sys "${CHROOT_DIR}/sys"
 
+    # Enable universe repository in chroot
+    chroot "${CHROOT_DIR}" sed -i 's/^deb \(.*\) main$/deb \1 main universe/' /etc/apt/sources.list
+
     # Copy package lists and scripts into chroot
     cp "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/"
     cp -r chroot-hooks "${CHROOT_DIR}/tmp/"
 
-    # Install desktop packages in chroot (avoids debootstrap KDE config issues)
-    echo "=== Installing desktop packages in chroot ==="
+    # Install ALL packages in chroot (base + desktop) to avoid debootstrap issues
+    echo "=== Installing base and desktop packages in chroot ==="
     chroot "${CHROOT_DIR}" apt-get update
-    chroot "${CHROOT_DIR}" apt-get install -y $(grep -v '^#' "${PACKAGES_DESKTOP}" | tr '\n' ' ')
+    chroot "${CHROOT_DIR}" apt-get install -y $(grep -v '^#' "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" | tr '\n' ' ')
 
     # Run chroot hooks
     echo "=== Running chroot hooks ==="
