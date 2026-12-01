@@ -17,6 +17,8 @@ PACKAGES_DESKTOP="${REPO_ROOT}/config/packages-desktop.list"
 PACKAGES_EDU="${REPO_ROOT}/config/packages-edu-office.list"
 FLATPAKS_LIST="${REPO_ROOT}/config/flatpaks.list"
 CHROOT_HOOKS="${REPO_ROOT}/chroot-hooks"
+BRANDING_DIR="${REPO_ROOT}/branding"
+SCRIPTS_DIR="${REPO_ROOT}/scripts"
 
 cleanup() {
     umount -R "${CHROOT_DIR}" 2>/dev/null || true
@@ -46,21 +48,32 @@ main() {
     # Enable universe repository in chroot
     chroot "${CHROOT_DIR}" sed -i 's/^deb \(.*\) main$/deb \1 main universe/' /etc/apt/sources.list
 
-    # Copy package lists and scripts into chroot
-    cp "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/"
-    cp -r "${CHROOT_HOOKS}"/. "${CHROOT_DIR}/tmp/"
+    # Create directory structure in chroot /tmp
+    mkdir -p "${CHROOT_DIR}/tmp/config" "${CHROOT_DIR}/tmp/scripts" "${CHROOT_DIR}/tmp/chroot-hooks" "${CHROOT_DIR}/tmp/branding"
+
+    # Copy package lists to /tmp/config/
+    cp "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" "${PACKAGES_EDU}" "${FLATPAKS_LIST}" "${CHROOT_DIR}/tmp/config/"
+
+    # Copy scripts to /tmp/scripts/
+    cp "${SCRIPTS_DIR}"/mineos-*.sh "${CHROOT_DIR}/tmp/scripts/"
+
+    # Copy chroot hooks to /tmp/chroot-hooks/
+    cp -r "${CHROOT_HOOKS}"/. "${CHROOT_DIR}/tmp/chroot-hooks/"
+
+    # Copy branding to /tmp/branding/
+    cp -r "${BRANDING_DIR}"/. "${CHROOT_DIR}/tmp/branding/"
 
     # Install ALL packages in chroot (base + desktop) to avoid debootstrap issues
     echo "=== Installing base and desktop packages in chroot ==="
     chroot "${CHROOT_DIR}" apt-get update
     chroot "${CHROOT_DIR}" apt-get install -y $(grep -h -v '^#' "${PACKAGES_BASE}" "${PACKAGES_DESKTOP}" | tr '\n' ' ')
 
-    # Run chroot hooks
+    # Run chroot hooks from /tmp/chroot-hooks/
     echo "=== Running chroot hooks ==="
-    for hook in "${CHROOT_HOOKS}"/*.sh; do
+    for hook in "${CHROOT_DIR}/tmp/chroot-hooks"/*.sh; do
         [ -f "${hook}" ] || continue
-        echo "Running ${hook}..."
-        chroot "${CHROOT_DIR}" /bin/bash "/tmp/$(basename "${hook}")"
+        echo "Running $(basename "${hook}")..."
+        chroot "${CHROOT_DIR}" /bin/bash "$hook"
     done
 
     # Install educational packages
