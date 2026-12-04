@@ -6,12 +6,12 @@ set -euo pipefail
 
 DISTRO="noble"
 ARCH="amd64"
-WORK_DIR="/work"
+# Use GITHUB_WORKSPACE if available (GitHub Actions), otherwise use script directory
+REPO_ROOT="${GITHUB_WORKSPACE:-$(dirname "$(realpath "$0")")/..}"
+WORK_DIR="${REPO_ROOT}/work"
 CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
 OUTPUT_DIR="${WORK_DIR}/output"
-# Use GITHUB_WORKSPACE if available (GitHub Actions), otherwise use script directory
-REPO_ROOT="${GITHUB_WORKSPACE:-$(dirname "$(realpath "$0")")/..}"
 PACKAGES_BASE="${REPO_ROOT}/config/packages-base.list"
 PACKAGES_DESKTOP="${REPO_ROOT}/config/packages-desktop.list"
 PACKAGES_EDU="${REPO_ROOT}/config/packages-edu-office.list"
@@ -91,10 +91,18 @@ main() {
     chroot "${CHROOT_DIR}" grub-install --target=i386-pc --recheck /dev/sda 2>/dev/null || true
     chroot "${CHROOT_DIR}" update-grub
 
-    # Build squashfs
+    # Clean chroot caches and unmount pseudo filesystems before squashfs
+    echo "=== Cleaning chroot before squashfs ==="
+    chroot "${CHROOT_DIR}" apt-get clean
+    rm -rf "${CHROOT_DIR}/tmp/"* "${CHROOT_DIR}/var/lib/apt/lists/"*
+    umount -R "${CHROOT_DIR}/dev" 2>/dev/null || true
+    umount -R "${CHROOT_DIR}/proc" 2>/dev/null || true
+    umount -R "${CHROOT_DIR}/sys" 2>/dev/null || true
+
+    # Build squashfs (zstd level 3 is ~20x faster than level 19)
     echo "=== Building filesystem.squashfs ==="
     mksquashfs "${CHROOT_DIR}" "${ISO_DIR}/casper/filesystem.squashfs" \
-        -comp zstd -Xcompression-level 19 -noappend -processors $(nproc)
+        -comp zstd -Xcompression-level 3 -noappend -processors $(nproc)
 
     # Copy kernel and initrd
     cp "${CHROOT_DIR}/boot/vmlinuz-"* "${ISO_DIR}/casper/vmlinuz"
@@ -114,26 +122,10 @@ menuentry "Try MineOS 24.04 (Live)" {
 }
 GRUBEOF
 
-    # Create UEFI boot image
-    echo "=== Creating UEFI boot image ==="
-    dd if=/dev/zero of="${ISO_DIR}/efi.img" bs=1M count=32
-    mkfs.vfat "${ISO_DIR}/efi.img"
-    mmd -i "${ISO_DIR}/efi.img" ::EFI ::EFI/BOOT
-    mcopy -i "${ISO_DIR}/efi.img" "${CHROOT_DIR}/usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed" ::EFI/BOOT/BOOTX64.EFI 2>/dev/null || \
-    mcopy -i "${ISO_DIR}/efi.img" "${CHROOT_DIR}/usr/lib/grub/x86_64-efi/grubx64.efi" ::EFI/BOOT/BOOTX64.EFI
-
-    # Build ISO
+    # Build hybrid UEFI + BIOS ISO using grub-mkrescue
     echo "=== Building ISO ==="
-    xorriso -as mkisofs \
-        -iso-level 3 -full-iso9660-filenames \
-        -volid "MINEOS_24_04" \
-        -output "${OUTPUT_DIR}/mineos-24.04-amd64.iso" \
-        -eltorito-boot boot/grub/i386-pc/eltorito.img \
-        -eltorito-catalog boot/grub/boot.cat \
-        -no-emul-boot -boot-load-size 4 -boot-info-table \
-        -eltorito-alt-boot -e efi.img -no-emul-boot -isohybrid-gpt-basdat \
-        -append_partition 2 0xEF "${ISO_DIR}/efi.img" \
-        "${ISO_DIR}"
+    grub-mkrescue -o "${OUTPUT_DIR}/mineos-24.04-amd64.iso" "${ISO_DIR}" \
+        -- -volid "MINEOS_24_04"
 
     # Generate SHA256
     cd "${OUTPUT_DIR}"

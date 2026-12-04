@@ -51,6 +51,20 @@ jobs:
           ls -lh work/output/
           sha256sum work/output/mineos-24.04-amd64.iso
 
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mineos-24.04-amd64-iso
+          path: work/output/mineos-24.04-amd64.iso
+          retention-days: 7
+
+      - name: Upload checksum artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mineos-24.04-amd64-sha256
+          path: work/output/SHA256SUMS.txt
+          retention-days: 7
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
