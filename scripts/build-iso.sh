@@ -125,7 +125,7 @@ GRUBEOF
     # Build hybrid UEFI + BIOS ISO using grub-mkrescue
     echo "=== Building ISO ==="
     grub-mkrescue -o "${OUTPUT_DIR}/mineos-24.04-amd64.iso" "${ISO_DIR}" \
-        -- -volid "MINEOS_24_04"
+        -- -iso_level 3 -volid "MINEOS_24_04"
 
     # Generate SHA256
     cd "${OUTPUT_DIR}"
