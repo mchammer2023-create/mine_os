@@ -104,6 +104,17 @@ main() {
     mksquashfs "${CHROOT_DIR}" "${ISO_DIR}/casper/filesystem.squashfs" \
         -comp zstd -Xcompression-level 3 -noappend -processors $(nproc)
 
+    # Split squashfs into chunks under 4 GB (ISO 9660 per-file limit)
+    SQUASHFS="${ISO_DIR}/casper/filesystem.squashfs"
+    CHUNK_SIZE="3900M"
+    if [ $(stat -c%s "$SQUASHFS") -gt $((3900 * 1024 * 1024)) ]; then
+        echo "=== Splitting squashfs into ${CHUNK_SIZE} chunks ==="
+        split -b "$CHUNK_SIZE" --numeric-suffixes=1 --suffix-length=2 \
+            "$SQUASHFS" "${SQUASHFS}.chunk."
+        rm "$SQUASHFS"
+        echo "=== Squashfs split into chunks ==="
+    fi
+
     # Copy kernel and initrd
     cp "${CHROOT_DIR}/boot/vmlinuz-"* "${ISO_DIR}/casper/vmlinuz"
     cp "${CHROOT_DIR}/boot/initrd.img-"* "${ISO_DIR}/casper/initrd"
@@ -125,7 +136,7 @@ GRUBEOF
     # Build hybrid UEFI + BIOS ISO using grub-mkrescue
     echo "=== Building ISO ==="
     grub-mkrescue -o "${OUTPUT_DIR}/mineos-24.04-amd64.iso" "${ISO_DIR}" \
-        -- -iso_level 3 -volid "MINEOS_24_04"
+        -- -volid "MINEOS_24_04"
 
     # Generate SHA256
     cd "${OUTPUT_DIR}"
